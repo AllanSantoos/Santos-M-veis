@@ -54,32 +54,32 @@ export default function Dashboard() {
 
   const statCards = [
     {
-      title: "Total de Vendas",
-      value: stats?.total_vendas || 0,
-      icon: ShoppingCart,
-      color: "text-blue-600",
-      bg: "bg-blue-50"
+      title: "Valor de Custo",
+      value: formatCurrency(stats?.custo_total),
+      icon: Package,
+      color: "text-orange-600",
+      bg: "bg-orange-50"
     },
     {
-      title: "Receita Total",
+      title: "Venda Total",
       value: formatCurrency(stats?.receita_total),
       icon: DollarSign,
       color: "text-green-600",
       bg: "bg-green-50"
     },
     {
-      title: "Lucro Total",
+      title: "Lucro",
       value: formatCurrency(stats?.lucro_total),
       icon: TrendingUp,
       color: "text-yellow-600",
       bg: "bg-yellow-50"
     },
     {
-      title: "Ticket Médio",
-      value: formatCurrency(stats?.ticket_medio),
-      icon: Package,
-      color: "text-purple-600",
-      bg: "bg-purple-50"
+      title: "Total de Vendas",
+      value: stats?.total_vendas || 0,
+      icon: ShoppingCart,
+      color: "text-blue-600",
+      bg: "bg-blue-50"
     }
   ];
 
