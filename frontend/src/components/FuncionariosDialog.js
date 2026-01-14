@@ -89,12 +89,13 @@ export default function FuncionariosDialog({ open, onOpenChange, onSuccess }) {
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="max-w-lg" data-testid="dialog-funcionarios">
+        <DialogContent className="max-w-lg" data-testid="dialog-funcionarios" aria-describedby="funcionarios-description">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-slate-900 flex items-center gap-2">
               <Users className="w-6 h-6" />
               Gestão de Funcionários
             </DialogTitle>
+            <p id="funcionarios-description" className="sr-only">Gerenciar funcionários da empresa</p>
           </DialogHeader>
 
           <form onSubmit={handleAddEmployee} className="flex gap-3 mt-4">
