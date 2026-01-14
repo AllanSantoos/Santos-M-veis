@@ -19,13 +19,18 @@ import {
   Line,
   AreaChart,
   Area,
-  Legend
+  Legend,
+  PieChart,
+  Pie,
+  Cell
 } from "recharts";
 import { format, parse, isWithinInterval, startOfWeek, endOfWeek, startOfMonth, endOfMonth, startOfYear, endOfYear, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+
+const COLORS = ['#0F172A', '#FACC15', '#3B82F6', '#10B981', '#F97316'];
 
 export default function Graficos() {
   const [sales, setSales] = useState([]);
