@@ -112,9 +112,10 @@ export default function NovaVendaDialog({ open, onOpenChange, onSuccess }) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-nova-venda">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-nova-venda" aria-describedby="nova-venda-description">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-slate-900">Nova Venda</DialogTitle>
+          <p id="nova-venda-description" className="sr-only">Formulário para cadastro de nova venda</p>
         </DialogHeader>
         
         <form onSubmit={handleSubmit} className="space-y-6 mt-4">
