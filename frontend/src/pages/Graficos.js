@@ -34,6 +34,7 @@ const COLORS = ['#0F172A', '#FACC15', '#3B82F6', '#10B981', '#F97316'];
 
 export default function Graficos() {
   const [sales, setSales] = useState([]);
+  const [salesByEmployee, setSalesByEmployee] = useState([]);
   const [periodo, setPeriodo] = useState("mes");
   const [dataInicio, setDataInicio] = useState("");
   const [dataFim, setDataFim] = useState("");
@@ -43,8 +44,12 @@ export default function Graficos() {
   const fetchSales = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${API}/vendas`);
-      setSales(response.data);
+      const [salesRes, empSalesRes] = await Promise.all([
+        axios.get(`${API}/vendas`),
+        axios.get(`${API}/vendas/grafico/funcionarios`)
+      ]);
+      setSales(salesRes.data);
+      setSalesByEmployee(empSalesRes.data);
     } catch (error) {
       console.error("Erro ao buscar vendas:", error);
       toast.error("Erro ao carregar dados dos gráficos");
