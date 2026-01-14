@@ -31,15 +31,13 @@ export default function Dashboard() {
   const fetchData = async () => {
     try {
       setLoading(true);
-      const [statsRes, salesRes, empSalesRes] = await Promise.all([
+      const [statsRes, salesRes] = await Promise.all([
         axios.get(`${API}/vendas/stats/resumo`),
-        axios.get(`${API}/vendas`),
-        axios.get(`${API}/vendas/grafico/funcionarios`)
+        axios.get(`${API}/vendas`)
       ]);
       
       setStats(statsRes.data);
       setRecentSales(salesRes.data.slice(-10).reverse());
-      setSalesByEmployee(empSalesRes.data);
     } catch (error) {
       console.error("Erro ao buscar dados:", error);
       toast.error("Erro ao carregar dados do dashboard");
@@ -51,6 +49,20 @@ export default function Dashboard() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  const handleDeleteSale = async () => {
+    if (!saleToDelete) return;
+
+    try {
+      await axios.delete(`${API}/vendas/${saleToDelete.id}`);
+      toast.success("Venda deletada com sucesso!");
+      setSaleToDelete(null);
+      fetchData();
+    } catch (error) {
+      console.error("Erro ao deletar venda:", error);
+      toast.error("Erro ao deletar venda");
+    }
+  };
 
   const formatCurrency = (value) => {
     return new Intl.NumberFormat('pt-BR', {
