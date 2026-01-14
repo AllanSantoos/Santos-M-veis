@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-01-14T04:12:47.355530",
+  "total_tests": 15,
+  "passed_tests": 15,
+  "success_rate": 100.0,
+  "results": [
+    {
+      "test": "Get Employees (Initial)",
+      "success": true,
+      "details": "Status: 200, Response: []..."
+    },
+    {
+      "test": "Create Employee",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"9a3e8f6d-7ff9-40c7-9e12-fb637ccc5a60\",\n  \"nome\": \"Jo\\u00e3o Silva 041246\",\n  \"created_at\": \"2026-01-14T04:12:46.752132Z\"\n}..."
+    },
+    {
+      "test": "Get Employees (After Create)",
+      "success": true,
+      "details": "Status: 200, Response: [\n  {\n    \"id\": \"9a3e8f6d-7ff9-40c7-9e12-fb637ccc5a60\",\n    \"nome\": \"Jo\\u00e3o Silva 041246\",\n    \"created_at\": \"2026-01-14T04:12:46.752132Z\"\n  }\n]..."
+    },
+    {
+      "test": "Delete Employee",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"message\": \"Funcion\\u00e1rio deletado com sucesso\"\n}..."
+    },
+    {
+      "test": "Get Sales (Initial)",
+      "success": true,
+      "details": "Status: 200, Response: []..."
+    },
+    {
+      "test": "Create Sale",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"35ea4ea3-64b7-4106-97d7-3e4aeea21395\",\n  \"data\": \"15/01/2025\",\n  \"produto\": \"Sof\\u00e1 Moderno\",\n  \"valor_custo\": 800.0,\n  \"valor_venda\": 1200.0,\n  \"endereco_cliente\": \"Rua das Flores, 123 ..."
+    },
+    {
+      "test": "Get Specific Sale",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"id\": \"35ea4ea3-64b7-4106-97d7-3e4aeea21395\",\n  \"data\": \"15/01/2025\",\n  \"produto\": \"Sof\\u00e1 Moderno\",\n  \"valor_custo\": 800.0,\n  \"valor_venda\": 1200.0,\n  \"endereco_cliente\": \"Rua das Flores, 123 ..."
+    },
+    {
+      "test": "Get Sales (After Create)",
+      "success": true,
+      "details": "Status: 200, Response: [\n  {\n    \"id\": \"35ea4ea3-64b7-4106-97d7-3e4aeea21395\",\n    \"data\": \"15/01/2025\",\n    \"produto\": \"Sof\\u00e1 Moderno\",\n    \"valor_custo\": 800.0,\n    \"valor_venda\": 1200.0,\n    \"endereco_cliente\": \"Rua ..."
+    },
+    {
+      "test": "Delete Sale",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"message\": \"Venda deletada com sucesso\"\n}..."
+    },
+    {
+      "test": "Get Sales Stats",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"total_vendas\": 0,\n  \"receita_total\": 0.0,\n  \"lucro_total\": 0.0,\n  \"custo_total\": 0.0,\n  \"ticket_medio\": 0.0\n}..."
+    },
+    {
+      "test": "Sales Stats Fields",
+      "success": true,
+      "details": "All required fields present"
+    },
+    {
+      "test": "Get Sales by Period",
+      "success": true,
+      "details": "Status: 200, Response: {\n  \"periodo\": \"mes\",\n  \"vendas\": []\n}..."
+    },
+    {
+      "test": "Get Sales by Employee",
+      "success": true,
+      "details": "Status: 200, Response: []..."
+    },
+    {
+      "test": "Delete Non-existent Employee",
+      "success": true,
+      "details": "Status: 404, Response: {\n  \"detail\": \"Funcion\\u00e1rio n\\u00e3o encontrado\"\n}..."
+    },
+    {
+      "test": "Get Non-existent Sale",
+      "success": true,
+      "details": "Status: 404, Response: {\n  \"detail\": \"Venda n\\u00e3o encontrada\"\n}..."
+    }
+  ]
+}
