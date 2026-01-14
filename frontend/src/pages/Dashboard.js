@@ -144,67 +144,6 @@ export default function Dashboard() {
         })}
       </div>
 
-      {/* Main Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-slate-200 shadow-sm" data-testid="chart-vendas-funcionarios">
-          <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
-            <CardTitle className="text-lg font-semibold text-slate-900">Vendas por Funcionário</CardTitle>
-          </CardHeader>
-          <CardContent className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={salesByEmployee}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="funcionario_nome" stroke="#64748B" style={{ fontSize: '12px' }} />
-                <YAxis stroke="#64748B" style={{ fontSize: '12px' }} />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: '#FFF',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '8px',
-                    boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-                  }}
-                />
-                <Bar dataKey="total_vendas" fill="#FACC15" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-
-        <Card className="border-slate-200 shadow-sm" data-testid="chart-lucro-funcionarios">
-          <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
-            <CardTitle className="text-lg font-semibold text-slate-900">Lucro por Funcionário</CardTitle>
-          </CardHeader>
-          <CardContent className="p-6">
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={salesByEmployee}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={(entry) => `${entry.funcionario_nome}: ${formatCurrency(entry.total_lucro)}`}
-                  outerRadius={80}
-                  fill="#8884d8"
-                  dataKey="total_lucro"
-                >
-                  {salesByEmployee.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  formatter={(value) => formatCurrency(value)}
-                  contentStyle={{
-                    backgroundColor: '#FFF',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '8px'
-                  }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
-          </CardContent>
-        </Card>
-      </div>
-
       {/* Recent Sales Table */}
       <Card className="border-slate-200 shadow-sm" data-testid="recent-sales-table">
         <CardHeader className="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
