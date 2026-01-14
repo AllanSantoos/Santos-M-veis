@@ -20,14 +20,12 @@ import {
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const COLORS = ['#0F172A', '#FACC15', '#3B82F6', '#10B981', '#F97316'];
-
 export default function Dashboard() {
   const [stats, setStats] = useState(null);
   const [recentSales, setRecentSales] = useState([]);
-  const [salesByEmployee, setSalesByEmployee] = useState([]);
   const [showNovaVenda, setShowNovaVenda] = useState(false);
   const [showFuncionarios, setShowFuncionarios] = useState(false);
+  const [saleToDelete, setSaleToDelete] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const fetchData = async () => {
