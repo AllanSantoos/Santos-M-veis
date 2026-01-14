@@ -1,12 +1,21 @@
 import { useState, useEffect } from "react";
-import { Plus, TrendingUp, DollarSign, ShoppingCart, Package } from "lucide-react";
+import { Plus, TrendingUp, DollarSign, ShoppingCart, Package, Trash2 } from "lucide-react";
 import axios from "axios";
 import { toast } from "sonner";
 import NovaVendaDialog from "@/components/NovaVendaDialog";
 import FuncionariosDialog from "@/components/FuncionariosDialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from "recharts";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
