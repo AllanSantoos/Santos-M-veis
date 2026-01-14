@@ -178,12 +178,13 @@ export default function Dashboard() {
                   <th className="p-4 text-left font-semibold">Cliente</th>
                   <th className="p-4 text-right font-semibold">Valor</th>
                   <th className="p-4 text-right font-semibold">Lucro</th>
+                  <th className="p-4 text-center font-semibold">Ações</th>
                 </tr>
               </thead>
               <tbody>
                 {recentSales.length === 0 ? (
                   <tr>
-                    <td colSpan="5" className="p-8 text-center text-slate-500">
+                    <td colSpan="6" className="p-8 text-center text-slate-500">
                       Nenhuma venda registrada ainda
                     </td>
                   </tr>
@@ -197,6 +198,17 @@ export default function Dashboard() {
                         <td className="p-4 text-sm text-slate-600">{sale.endereco_cliente}</td>
                         <td className="p-4 text-sm text-right font-mono text-slate-900">{formatCurrency(sale.valor_venda)}</td>
                         <td className="p-4 text-sm text-right font-mono text-green-600 font-semibold">{formatCurrency(lucro)}</td>
+                        <td className="p-4 text-center">
+                          <Button
+                            data-testid={`btn-delete-recent-${sale.id}`}
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setSaleToDelete(sale)}
+                            className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </td>
                       </tr>
                     );
                   })
@@ -218,6 +230,23 @@ export default function Dashboard() {
         onOpenChange={setShowFuncionarios}
         onSuccess={fetchData}
       />
+
+      <AlertDialog open={!!saleToDelete} onOpenChange={() => setSaleToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Confirmar exclusão</AlertDialogTitle>
+            <AlertDialogDescription>
+              Tem certeza que deseja excluir a venda do produto "{saleToDelete?.produto}"? Esta ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="btn-cancel-delete-recent">Cancelar</AlertDialogCancel>
+            <AlertDialogAction data-testid="btn-confirm-delete-recent" onClick={handleDeleteSale} className="bg-red-600 hover:bg-red-700">
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
